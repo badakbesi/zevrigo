@@ -96,11 +96,11 @@ atau saat chain ditulis ulang. Jangan menerima koin demo sebagai pembayaran apa 
   Belum bertanda tangan kode. Aplikasi tidak membuat dan tidak menyimpan kunci rahasia; hadiah tambang ke alamat Zevrigo Wallet.
 - **Aplikasi Zevrigo Node untuk Android (mode VPS, DEC-46):** hanya di
   [badakbesi/zevrigo-demo/releases](https://github.com/badakbesi/zevrigo-demo/releases), tag `demo-zevrigo-node-android` (versi
-  0.1.0, pre-release, diperbarui 28 November 2026 dari zevrigo-demo commit `a981f39`, paket VPS dengan seed regtest baru):
+  0.1.0, pre-release, diperbarui 30 November 2026 dari zevrigo-demo commit `f5a7949`, antarmuka dua bahasa id/en):
 
   | Berkas | SHA-256 |
   |---|---|
-  | `zevrigo-node-0.1.0-android.apk` | `b5570bbb5c3b3ed20e543b7c2da6a3f2876fadc4c2de752cd2eb5f6969db96b1` |
+  | `zevrigo-node-0.1.0-android.apk` | `96ad71af792110fcb62d5c7b4de49e4df442a56bc53a66d0dea06455e6114029` |
 
   Ditandatangani sertifikat APK resmi di atas. Aplikasi memasang dan mengendalikan node di VPS milik pengguna lewat SSH, dari
   paket VPS resmi berikut; SHA-256 paket tertanam di aplikasi. Kunci SSH VPS disimpan di HP, terenkripsi kata sandi aplikasi.
