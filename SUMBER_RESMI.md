@@ -85,13 +85,13 @@ atau saat chain ditulis ulang. Jangan menerima koin demo sebagai pembayaran apa 
   Belum bertanda tangan kode. Bisa juga dibangun sendiri dari repo inti (`cargo build --release --locked`).
 - **Aplikasi Zevrigo Node (node dan penambang dengan antarmuka, DEC-44):** hanya di
   [badakbesi/zevrigo-demo/releases](https://github.com/badakbesi/zevrigo-demo/releases), tag `zevrigo-demo-gui` (versi 0.1.0,
-  terbit 24 November 2026, diperbarui 28 November 2026: zevrigo-demo commit `a981f39` dan repo inti commit `661781a`,
-  seed regtest baru), dengan `SHA256SUMS.txt`:
+  terbit 24 November 2026, diperbarui 30 November 2026: zevrigo-demo commit `a47bbba` (dua bahasa id/en, Q217),
+  dengan `SHA256SUMS.txt`:
 
   | Berkas | SHA-256 |
   |---|---|
-  | `zevrigo-node-0.1.0-x64-setup.exe` | `0a48a7f4d9fcd16fdd35219298fae40595db9e50acc62b8b7ee14cd60dabb141` |
-  | `zevrigo-node-0.1.0-x86_64.AppImage` | `d764310e599d56dd4e1059aee396f25b363784575989c70a76118db3adb4c3a2` |
+  | `zevrigo-node-0.1.0-x64-setup.exe` | `bd4ae5ff7d06493463f2cf384a8ba40c5ca2f3e7fba146a02715efcd374b6b0f` |
+  | `zevrigo-node-0.1.0-x86_64.AppImage` | `2f953aa7bc305e4bcdf8a3bf7569066457c425bf159bb84941650578da066f2e` |
 
   Belum bertanda tangan kode. Aplikasi tidak membuat dan tidak menyimpan kunci rahasia; hadiah tambang ke alamat Zevrigo Wallet.
 - **Aplikasi Zevrigo Node untuk Android (mode VPS, DEC-46):** hanya di
