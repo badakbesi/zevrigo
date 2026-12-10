@@ -247,18 +247,19 @@ koin testnet tidak bernilai dan testnet di-reset sebelum mainnet (Konsep L6).
 
 | Field | Nilai |
 |---|---|
-| Header | version 1, height 0, `prev_block_id` nol, `timestamp` = saat peluncuran testnet publik (`TODO(param)`, sementara `0`), `target = 0x1e8bcf64`, `nonce = 0` |
+| Header | version 1, height 0, `prev_block_id` nol, `timestamp` = `1797570000` (Jumat 18 Desember 2026 05.00 UTC, peluncuran testnet publik TSK-F06, ditetapkan pencipta 10 Desember 2026), `target = 0x1e8bcf64`, `nonce = 0` |
 | Coinbase | height 0, `extra` = ASCII `zevrigo testnet 1` (17 byte) diisi nol sampai 32 byte, satu output `amount = G`, `kind = 0`, `payload` = titik NUMS `H` BIP341 `50929b74c1a04954b78b4b6035e97a5e078a5a0f28ec96d547bfee9ace803ac0` (kunci rahasianya tidak diketahui siapa pun: alokasi testnet tidak bisa dibelanjakan) |
 
-Dengan cap waktu sementara `0`, ASERT memberi `pow_limit` untuk blok sesudah genesis bercap waktu sekarang. Mengubah cap
-waktu tidak mengubah txid dan `merkle_root`, tetapi `block_id` dan `network_id` testnet berubah.
+Cap waktu ini juga acuan ASERT. Sebelumnya placeholder `0` membuat ASERT memberi `pow_limit` untuk semua blok sesudah
+genesis (terlihat di testnet pra-peluncuran sebelum 18 Desember 2026). Mengubah cap waktu tidak mengubah txid dan
+`merkle_root`, tetapi `block_id` dan `network_id` testnet berubah (dulu `e4b9f2fb…ace50c` dengan cap waktu `0`).
 
-| Hasil (cap waktu `0`) | Nilai |
+| Hasil (cap waktu `1797570000`) | Nilai |
 |---|---|
 | txid | `8d4ac6d11fa59e49ef46bff7207989ab65878a877c091bd145c5e650728a0892` |
 | wtxid | `851da958564661c9af81346c2b58048b9b10d1fc25085b554e33d5d89c0decc0` |
 | merkle_root | `c136cd4718d5663de09d28138ed3e85945b823f7cf37b8a0f9375af5c0f39b36` |
-| block_id = `network_id` testnet | `e4b9f2fb41c16ea54aa7ab3f76f92d4cb69fa501c5c95e1317f9fcd49cace50c` |
+| block_id = `network_id` testnet | `d2742fa63b84119390a3d3cbbb2c0eb07ebc78fa6fd812193c832c82d7ddce4f` |
 | Ukuran blok | 186 byte |
 
 Node memilih genesis dari `network_id` parameternya (`known_genesis`, MOD-04): regtest atau testnet.

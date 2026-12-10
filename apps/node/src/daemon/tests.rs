@@ -5,9 +5,9 @@ use zevrigo_network::Multiaddr;
 use zevrigo_primitives::Network;
 
 use super::{
-    ArgError, Command, Config, REGTEST_SEEDS, USAGE, chain_path, default_p2p_port, dial_addresses,
-    official_seeds, p2p_key_path, p2p_listen_address, p2p_ws_listen_address, parse_args,
-    peers_path,
+    ArgError, Command, Config, REGTEST_SEEDS, TESTNET_SEEDS, USAGE, chain_path, default_p2p_port,
+    dial_addresses, official_seeds, p2p_key_path, p2p_listen_address, p2p_ws_listen_address,
+    parse_args, peers_path,
 };
 
 fn args(list: &[&str]) -> Vec<String> {
@@ -301,7 +301,11 @@ fn official_seeds_only_when_asked_on_regtest() {
         "/dns4/demo-seed-p2p.zevrigo.online/tcp/443/tls/sni/demo-seed-p2p.zevrigo.online/ws/p2p/12D3KooWPdd2VH92LVRwJNrokxKQJCerctJNksErJn5PB53kbEsD"
     );
     assert_eq!(official_seeds(Network::Regtest), REGTEST_SEEDS);
-    assert!(official_seeds(Network::Testnet).is_empty());
+    assert_eq!(official_seeds(Network::Testnet), TESTNET_SEEDS);
+    assert_eq!(
+        TESTNET_SEEDS.first().copied().unwrap_or_default(),
+        "/dns4/testnet-seed-p2p.zevrigo.online/tcp/443/tls/sni/testnet-seed-p2p.zevrigo.online/ws/p2p/12D3KooWJoBdaV8kawi8uGwX5EeZbFYqfNuGvVM2y6tam6hDwZri"
+    );
     assert!(official_seeds(Network::Mainnet).is_empty());
     for network in [Network::Regtest, Network::Testnet, Network::Mainnet] {
         for text in official_seeds(network) {
@@ -341,7 +345,11 @@ fn official_seeds_only_when_asked_on_regtest() {
 
     let testnet = parse(&["--testnet", "--datadir", "d"]);
     assert!(testnet.official_seeds);
-    assert!(dial_addresses(&testnet).unwrap().is_empty());
+    let testnet_seed = TESTNET_SEEDS.first().copied().unwrap_or_default();
+    assert_eq!(
+        dial_addresses(&testnet).unwrap(),
+        vec![testnet_seed.parse::<Multiaddr>().unwrap()]
+    );
     let local = parse(&["--testnet", "--datadir", "d", "--tanpa-seed-resmi"]);
     assert!(!local.official_seeds);
 

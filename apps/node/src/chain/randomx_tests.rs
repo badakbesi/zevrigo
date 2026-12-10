@@ -306,10 +306,11 @@ fn opens_testnet_genesis_and_rejects_unknown_genesis() {
     assert_eq!(info.network.network(), Network::Testnet);
     assert_eq!(info.height, 0);
     assert_eq!(info.best_block_id, Hex32::from(params.network_id()));
-    // Blok 1 di atas genesis bercap waktu 0 memakai target genesis (ASERT tepat jadwal); kuncinya genesis.
+    // Blok 1 di atas genesis memakai target genesis (ASERT dari genesis sendiri); kuncinya genesis.
     assert_eq!(info.next_target.get(), 0x1e8b_cf64);
     assert_eq!(template_key(&node), Hex32::from(params.network_id()));
-    assert_eq!(info.median_time_past, 0);
+    assert_eq!(info.median_time_past, params.genesis_timestamp());
+    assert_eq!(info.median_time_past, 1_797_570_000);
     assert_eq!(info.mined_total.amount(), Amount::ZERO);
     assert_eq!(info.total_supply.amount(), GENESIS_ALLOCATION);
 

@@ -84,8 +84,12 @@ pub const REGTEST_SEEDS: &[&str] = &[concat!(
     "/p2p/12D3KooWPdd2VH92LVRwJNrokxKQJCerctJNksErJn5PB53kbEsD"
 )];
 
-/// Seed resmi testnet: kosong sampai lokasi seed testnet diputuskan pencipta (TSK-F06).
-pub const TESTNET_SEEDS: &[&str] = &[];
+/// Seed resmi testnet publik (TSK-F06, pencipta 10 Desember 2026): seed VPS demo lewat Cloudflare Tunnel testnet,
+/// WebSocket dengan TLS. Seed VPS lain menyusul di rilis berikutnya.
+pub const TESTNET_SEEDS: &[&str] = &[concat!(
+    "/dns4/testnet-seed-p2p.zevrigo.online/tcp/443/tls/sni/testnet-seed-p2p.zevrigo.online/ws",
+    "/p2p/12D3KooWJoBdaV8kawi8uGwX5EeZbFYqfNuGvVM2y6tam6hDwZri"
+)];
 
 /// Seed resmi bawaan jaringan `network` (DEC-43). Mainnet belum diluncurkan, jadi kosong.
 #[must_use]
