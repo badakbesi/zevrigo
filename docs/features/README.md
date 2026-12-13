@@ -66,7 +66,7 @@ Fitur dikerjakan lewat task fitur (TSK-F), dan baru boleh dimulai setelah semua 
   tampil di explorer; faucet, pendaftaran, dan gerbang RPC menjawab lewat hostname masing-masing; APK Wallet dan APK Explorer
   bisa diunduh dengan SHA-256; peserta pertama menerima distribusi dan melihat output terkunci di halaman treasury.
 - **Batas:** regtest (PoW dev, chain bisa ditimpa), di komputer pencipta (bisa mati), koin demo tidak bernilai.
-- **Rujukan:** [rancangan-ekosistem-demo-v0.1.md](https://github.com/badakbesi/zevrigo-regtest/blob/main/docs/reference/rancangan-ekosistem-demo-v0.1.md) (repo zevrigo-regtest).
+- **Rujukan:** [rancangan-ekosistem-demo-v0.1.md](https://github.com/badakbesi/zevrigo-node-regtest/blob/main/docs/reference/rancangan-ekosistem-demo-v0.1.md) (repo zevrigo-regtest).
 
 ### FTR-08 sampai FTR-10 · ⚪
 Dipecah menjadi task nanti. Rujukan: Dokumen Aplikasi Bagian 5, 8, dan 11.

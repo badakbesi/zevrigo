@@ -6,7 +6,7 @@
 
 ## Masalah
 Node hanya menyambung ke alamat `--connect` yang diketik operator. Penguji jaringan demo harus menyalin alamat panjang berisi
-`PeerId` seed (`/dns4/demo-seed-p2p.zevrigo.online/…/ws/p2p/12D3Koo…`). Pencipta: "seharusnya node tersambung secara otomatis".
+`PeerId` seed (`/dns4/zevrigo-regtest-seed-p2p.zevrigo.online/…/ws/p2p/12D3Koo…`). Pencipta: "seharusnya node tersambung secara otomatis".
 
 ## Perubahan
 | Bagian | Isi |

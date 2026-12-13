@@ -239,8 +239,8 @@ fn getaddr_is_empty_and_rejects_extra_bytes() {
 #[test]
 fn addrs_round_trip_and_enforce_limits() {
     let seed: Multiaddr = concat!(
-        "/dns4/demo-seed-p2p.zevrigo.online/tcp/443/tls/sni/demo-seed-p2p.zevrigo.online/ws",
-        "/p2p/12D3KooWPdd2VH92LVRwJNrokxKQJCerctJNksErJn5PB53kbEsD"
+        "/dns4/zevrigo-regtest-seed-p2p.zevrigo.online/tcp/443/tls/sni/zevrigo-regtest-seed-p2p.zevrigo.online/ws",
+        "/p2p/12D3KooWScr7iS3F2o8Ffd5ffpSPkXcJ4Yz11Jezgrud2aXQZXZc"
     )
     .parse()
     .unwrap();
@@ -254,8 +254,14 @@ fn addrs_round_trip_and_enforce_limits() {
     let bytes = addrs.to_wire();
     let raw = seed.to_vec();
     assert_eq!(bytes[0], 2);
-    assert_eq!(usize::from(bytes[1]), raw.len());
-    assert_eq!(&bytes[2..2 + raw.len()], raw.as_slice());
+    // Panjang alamat berupa varint (Spesifikasi P2P Bagian 3). Alamat seed regtest 128 sampai
+    // 255 byte, jadi dua byte: 7 bit rendah dengan bit lanjut, lalu sisanya.
+    let len = raw.len();
+    assert!((128..=255).contains(&len), "panjang alamat seed {len}");
+    let low = u8::try_from(len & 0x7f).unwrap() | 0x80;
+    let high = u8::try_from(len >> 7).unwrap();
+    assert_eq!(&bytes[1..3], [low, high].as_slice());
+    assert_eq!(&bytes[3..3 + len], raw.as_slice());
     assert_eq!(Addrs::from_wire(&bytes), Ok(addrs));
     assert_eq!(Addrs::from_wire(&[0]), Ok(Addrs::default()));
     assert_eq!(Addrs::from_wire(&with_extra_byte(bytes)), Err(trailing()));

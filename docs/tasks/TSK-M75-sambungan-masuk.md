@@ -16,7 +16,7 @@ rekan alamat yang bisa dihubungi.
 | `p2p_listen_address(bind, port)` | `/ip4/<bind>/tcp/<port>` atau `/ip6/<bind>/tcp/<port>` |
 | Bantuan `--help` | Dua opsi baru dan letak `peers.json` |
 
-Seed VPS kelak mengumumkan alamat `wss` resminya (`--p2p-publik /dns4/demo-seed-p2p.zevrigo.online/tcp/443/tls/sni/demo-seed-p2p.zevrigo.online/ws`, Q191).
+Seed VPS kelak mengumumkan alamat `wss` resminya (`--p2p-publik /dns4/zevrigo-regtest-seed-p2p.zevrigo.online/tcp/443/tls/sni/zevrigo-regtest-seed-p2p.zevrigo.online/ws`, Q191).
 Blokir per IP (Spesifikasi P2P Bagian 7) berlaku untuk IP asli rekan masuk. Panduan peserta wajib memperingatkan bahwa membuka
 port menampakkan IP.
 

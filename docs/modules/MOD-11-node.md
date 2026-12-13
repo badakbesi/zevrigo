@@ -38,7 +38,7 @@ Menjalankan daemon node penuh Zevrigo Coin (baik mode arsip maupun *pruned*) yan
 - [TSK-M28](../tasks/TSK-M28-p2p-daemon.md) — 🟢 selesai (indeks header, sinkronisasi header lalu blok, siaran, `Relay`, opsi P2P daemon)
 - [TSK-M34](../tasks/TSK-M34-batas-memori-node.md) — 🟢 selesai (batas memori blok cabang, indeks header, catatan blok tidak sah)
 - [TSK-M35](../tasks/TSK-M35-cabang-di-disk.md) — 🟢 selesai (badan blok cabang di penyimpanan, presync header)
-- [TSK-M45](https://github.com/badakbesi/zevrigo-regtest/blob/main/docs/tasks/TSK-M45-seed-websocket.md) — 🟢 selesai (opsi `--p2p-ws-port`, baris `p2p-ws:`, seed lewat Cloudflare Tunnel)
+- [TSK-M45](https://github.com/badakbesi/zevrigo-node-regtest/blob/main/docs/tasks/TSK-M45-seed-websocket.md) — 🟢 selesai (opsi `--p2p-ws-port`, baris `p2p-ws:`, seed lewat Cloudflare Tunnel)
 - [TSK-M67](../tasks/TSK-M67-p2p-putus-sambung.md) — 🟡 mempool ke rekan yang baru tersambung, log sanksi rekan `--connect` (DEC-41)
 - [TSK-M73](../tasks/TSK-M73-seed-bawaan.md) — 🟢 seed resmi bawaan (`--seed-resmi`, `--tanpa-seed-resmi`, DEC-43)
 - [TSK-M74](../tasks/TSK-M74-penemuan-rekan.md) — 🟢 penemuan rekan (`peers.json`, MOD-06; uji integrasi MOD-17)

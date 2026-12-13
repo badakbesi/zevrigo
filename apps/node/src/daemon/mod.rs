@@ -80,8 +80,8 @@ pub const CHAIN_FILE: &str = "chain.redb";
 /// Seed resmi jaringan demo regtest (DEC-43, TSK-M73; `SUMBER_RESMI.md`): seed VPS lewat Cloudflare Tunnel, WebSocket dengan
 /// TLS. `PeerId` di akhir alamat diperiksa Noise, jadi node tidak tersambung ke seed tiruan di alamat yang sama.
 pub const REGTEST_SEEDS: &[&str] = &[concat!(
-    "/dns4/demo-seed-p2p.zevrigo.online/tcp/443/tls/sni/demo-seed-p2p.zevrigo.online/ws",
-    "/p2p/12D3KooWPdd2VH92LVRwJNrokxKQJCerctJNksErJn5PB53kbEsD"
+    "/dns4/zevrigo-regtest-seed-p2p.zevrigo.online/tcp/443/tls/sni/zevrigo-regtest-seed-p2p.zevrigo.online/ws",
+    "/p2p/12D3KooWScr7iS3F2o8Ffd5ffpSPkXcJ4Yz11Jezgrud2aXQZXZc"
 )];
 
 /// Seed resmi testnet (TSK-F06, DEC-43): 3 seed di 3 VPS resmi (demo, eu, roy), diputuskan pencipta 30 Nov 2026

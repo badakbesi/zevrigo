@@ -193,7 +193,7 @@ terpotong, chain demo terbelah sekitar 5 jam). Rekan itu dipilih operator sendir
 `zevrigo-node --regtest --datadir <folder> [--rpc-port <port>] [--p2p-port <port>] [--p2p-ws-port <port>] [--p2p-bind <ip>] [--p2p-publik <multiaddr>]… [--connect <multiaddr>]… [--seed-resmi | --tanpa-seed-resmi]`
 
 - Seed resmi bawaan (DEC-43, TSK-M73): daftar per jaringan di MOD-11 (`daemon::official_seeds`), lengkap dengan `PeerId`.
-  Regtest: seed jaringan demo `/dns4/demo-seed-p2p.zevrigo.online/tcp/443/tls/sni/demo-seed-p2p.zevrigo.online/ws/p2p/<PeerId>`,
+  Regtest: seed jaringan demo `/dns4/zevrigo-regtest-seed-p2p.zevrigo.online/tcp/443/tls/sni/zevrigo-regtest-seed-p2p.zevrigo.online/ws/p2p/<PeerId>`,
   hanya bila `--seed-resmi` dipakai (regtest juga dipakai untuk uji lokal). Testnet dan mainnet: selalu, kecuali
   `--tanpa-seed-resmi`; testnet: 3 seed resmi (`TESTNET_SEEDS`, VPS demo/eu/roy, diputuskan pencipta 30 Nov 2026,
   RENCANA_TESTNET.md); mainnet: kosong sampai diluncurkan. Seed didial bersama alamat
@@ -204,7 +204,7 @@ terpotong, chain demo terbelah sekitar 5 jam). Rekan itu dipilih operator sendir
 - `--p2p-ws-port <port>` (TSK-M45) menambah alamat dengar WebSocket `/ip4/127.0.0.1/tcp/<port>/ws` (`0` = port bebas) dan
   mencetak satu baris `p2p-ws: /ip4/127.0.0.1/tcp/<port>/ws/p2p/<PeerId>`. Tanpa opsi ini node tidak mendengar WebSocket.
 - `--connect` menerima alamat IP maupun nama, TCP maupun WebSocket, misalnya
-  `/dns4/demo-seed-p2p.zevrigo.online/tcp/443/tls/sni/demo-seed-p2p.zevrigo.online/ws/p2p/<PeerId>`.
+  `/dns4/zevrigo-regtest-seed-p2p.zevrigo.online/tcp/443/tls/sni/zevrigo-regtest-seed-p2p.zevrigo.online/ws/p2p/<PeerId>`.
 - `--p2p-bind <ip>` (TSK-M75): alamat IP dengar P2P TCP, bawaan `127.0.0.1`. `0.0.0.0` atau `::` menerima sambungan masuk
   dari luar; node mencatat peringatan bahwa IP-nya terlihat oleh rekan dan port P2P perlu diizinkan firewall atau router.
   RPC tetap hanya di `127.0.0.1`.

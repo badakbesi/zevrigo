@@ -91,10 +91,10 @@ Aplikasi punya repo sendiri sejak DEC-39, di folder induk `zevrigo_lab` di sebel
 |---|---|
 | [zevrigo-explorer](https://github.com/badakbesi/zevrigo-explorer) | Explorer (MOD-14): indexer SQLite, API JSON baca saja, antarmuka web; uji ujung ke ujung FTR-05 |
 | [zevrigo-wallet](https://github.com/badakbesi/zevrigo-wallet) | Wallet desktop Windows dan Android (MOD-15): kode, rilis `wallet-v<versi>`, Code signing policy |
-| [zevrigo-regtest](https://github.com/badakbesi/zevrigo-regtest) | Layanan demo regtest (MOD-18), paket Docker, dan jaringan demo publik di VPS dan PC (DEC-38) |
+| [zevrigo-regtest](https://github.com/badakbesi/zevrigo-node-regtest) | Layanan demo regtest (MOD-18), paket Docker, dan jaringan demo publik di VPS dan PC (DEC-38) |
 | [zevrigo-blog](https://github.com/badakbesi/zevrigo-blog) | Blog resmi, situs statis |
 
-Situs utama: https://zevrigo.online. Jaringan demo regtest publik: explorer https://demo-explorer.zevrigo.online. Node lain bergabung ke seed
+Situs utama: https://zevrigo.online. Jaringan demo regtest publik: explorer https://zevrigo-regtest-explorer.zevrigo.online. Node lain bergabung ke seed
 resmi dengan `--seed-resmi` (seed bawaan node, DEC-43), atau dengan alamat seed lewat `--connect`:
 
 ```bash

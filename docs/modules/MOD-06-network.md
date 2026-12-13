@@ -33,7 +33,7 @@ Menangani komunikasi *peer-to-peer* antar node menggunakan `rust-libp2p` 0.57 (D
 ## Task terkait
 - [TSK-M14](../tasks/TSK-M14-network-libp2p.md) — 🟢 selesai
 - [TSK-M28](../tasks/TSK-M28-p2p-daemon.md) — 🟢 selesai (MOD-11)
-- [TSK-M45](https://github.com/badakbesi/zevrigo-regtest/blob/main/docs/tasks/TSK-M45-seed-websocket.md) — 🟢 selesai (WebSocket, `/dns*`, keepalive, seed lewat Cloudflare Tunnel)
+- [TSK-M45](https://github.com/badakbesi/zevrigo-node-regtest/blob/main/docs/tasks/TSK-M45-seed-websocket.md) — 🟢 selesai (WebSocket, `/dns*`, keepalive, seed lewat Cloudflare Tunnel)
 - [TSK-M67](../tasks/TSK-M67-p2p-putus-sambung.md) — 🟡 aliran terpotong tanpa sanksi, rekan `--connect` tanpa blokir (DEC-41)
 - [TSK-M74](../tasks/TSK-M74-penemuan-rekan.md) — 🟢 protokol `addr`, buku alamat `peers.json`, perlindungan eclipse dasar (DEC-43)
 - [TSK-M75](../tasks/TSK-M75-sambungan-masuk.md) — 🟢 alamat publik di `Addrs` (`NetworkConfig::public`; opsi daemon di MOD-11)

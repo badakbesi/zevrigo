@@ -236,7 +236,7 @@ fn parses_testnet() {
 #[test]
 fn parses_websocket_options() {
     let seed = concat!(
-        "/dns4/demo-seed-p2p.zevrigo.online/tcp/443/tls/sni/demo-seed-p2p.zevrigo.online/ws",
+        "/dns4/zevrigo-regtest-seed-p2p.zevrigo.online/tcp/443/tls/sni/zevrigo-regtest-seed-p2p.zevrigo.online/ws",
         "/p2p/12D3KooWQK1wnefoLrcVHbbnf5tLzbopUd3K3bFAoJpA7YJgL5pV"
     );
     let Ok(Command::Run(config)) = parse_args(args(&[
@@ -298,7 +298,7 @@ fn official_seeds_only_when_asked_on_regtest() {
     let seed = REGTEST_SEEDS.first().copied().unwrap_or_default();
     assert_eq!(
         seed,
-        "/dns4/demo-seed-p2p.zevrigo.online/tcp/443/tls/sni/demo-seed-p2p.zevrigo.online/ws/p2p/12D3KooWPdd2VH92LVRwJNrokxKQJCerctJNksErJn5PB53kbEsD"
+        "/dns4/zevrigo-regtest-seed-p2p.zevrigo.online/tcp/443/tls/sni/zevrigo-regtest-seed-p2p.zevrigo.online/ws/p2p/12D3KooWScr7iS3F2o8Ffd5ffpSPkXcJ4Yz11Jezgrud2aXQZXZc"
     );
     assert_eq!(official_seeds(Network::Regtest), REGTEST_SEEDS);
     // TESTNET_SEEDS diisi 30 Nov 2026 (Q225, RENCANA_TESTNET.md): 3 seed resmi, VPS demo/eu/roy.
@@ -421,8 +421,7 @@ fn official_seeds_only_when_asked_on_regtest() {
 #[test]
 fn parses_inbound_options() {
     let public = "/ip4/203.0.113.7/tcp/28800";
-    let seed_public =
-        "/dns4/demo-seed-p2p.zevrigo.online/tcp/443/tls/sni/demo-seed-p2p.zevrigo.online/ws";
+    let seed_public = "/dns4/zevrigo-regtest-seed-p2p.zevrigo.online/tcp/443/tls/sni/zevrigo-regtest-seed-p2p.zevrigo.online/ws";
     let Ok(Command::Run(config)) = parse_args(args(&[
         "--regtest",
         "--datadir",

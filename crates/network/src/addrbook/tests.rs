@@ -18,8 +18,7 @@ fn addr(text: &str, peer: PeerId) -> Multiaddr {
     text.parse::<Multiaddr>().unwrap().with(Protocol::P2p(peer))
 }
 
-const SEED: &str =
-    "/dns4/demo-seed-p2p.zevrigo.online/tcp/443/tls/sni/demo-seed-p2p.zevrigo.online/ws";
+const SEED: &str = "/dns4/zevrigo-regtest-seed-p2p.zevrigo.online/tcp/443/tls/sni/zevrigo-regtest-seed-p2p.zevrigo.online/ws";
 
 #[test]
 fn groups_addresses_by_network() {
@@ -34,7 +33,7 @@ fn groups_addresses_by_network() {
     );
     assert_eq!(
         group_of(&addr(
-            "/dns4/Demo-Seed-P2P.Zevrigo.Online/tcp/443/tls/sni/demo-seed-p2p.zevrigo.online/ws",
+            "/dns4/Zevrigo-Regtest-Seed-P2P.Zevrigo.Online/tcp/443/tls/sni/zevrigo-regtest-seed-p2p.zevrigo.online/ws",
             p
         )),
         "dns:zevrigo.online"

@@ -72,7 +72,7 @@ pub fn is_local(ip: IpAddr) -> bool {
     }
 }
 
-/// Dua label terakhir nama DNS, huruf kecil (`demo-seed-p2p.zevrigo.online` menjadi `zevrigo.online`).
+/// Dua label terakhir nama DNS, huruf kecil (`zevrigo-regtest-seed-p2p.zevrigo.online` menjadi `zevrigo.online`).
 fn domain_of(name: &str) -> String {
     let name = name.trim_end_matches('.').to_ascii_lowercase();
     let mut labels: Vec<&str> = name.rsplit('.').take(2).collect();
