@@ -85,7 +85,7 @@ zevrigo_lab/                  # folder induk di komputer pencipta (bukan repo)
 │   └── .github/workflows/    # CI (make check-all)
 ├── zevrigo-wallet/           # MOD-15 wallet desktop dan Android; rilis wallet-v*
 ├── zevrigo-explorer/         # MOD-14 explorer: crate di akar repo, antarmuka di web/, uji FTR-05
-├── zevrigo-demo/             # MOD-18 layanan demo regtest; paket Docker dan compose jaringan demo (DEC-38)
+├── zevrigo-regtest/             # MOD-18 layanan demo regtest; paket Docker dan compose jaringan demo (DEC-38)
 ├── zevrigo-blog/             # blog resmi, situs statis Next.js (DEC-37)
 ├── ai_advisory_hub/          # ruang kerja Quick: status, antrean, langkah (di luar semua repo, DEC-16)
 └── .agent/  .vscode/         # aturan agent Antigravity dan pengaturan editor untuk workspace lab
@@ -117,7 +117,7 @@ aplikasi di GitHub repo masing-masing.
 | MOD-15 | zevrigo-wallet | `src-tauri/` (crate), `src/` (antarmuka React) | zevrigo-wallet (bin + pustaka) | Wallet Tauri 2, desktop Windows dan Android | MOD-01, 09, 12 (DEC-31) |
 | MOD-16 | — | (belum dibuat) | — | Aplikasi pelaku usaha, Tauri | MOD-08, 10 |
 | MOD-17 | zevrigo | tests/integration | zevrigo-integration-tests | Uji integrasi lintas crate | semua crate inti; dev: MOD-11, MOD-13 (DEC-20), MOD-12 (DEC-23) |
-| MOD-18 | zevrigo-demo | akar repo | zevrigo-demo (bin) | Layanan demo regtest: gerbang RPC (TSK-M53), upacara genesis (TSK-M62), faucet, penyaji situs statis untuk blog (TSK-M64, DEC-37), pendaftaran (DEC-34, DEC-36) | MOD-01, 02, 08, 09 |
+| MOD-18 | zevrigo-regtest | akar repo | zevrigo-regtest (bin) | Layanan demo regtest: gerbang RPC (TSK-M53), upacara genesis (TSK-M62), faucet, penyaji situs statis untuk blog (TSK-M64, DEC-37), pendaftaran (DEC-34, DEC-36) | MOD-01, 02, 08, 09 |
 | — | zevrigo-blog | akar repo | zevrigo-blog (npm) | Blog resmi, situs statis Next.js, artikel Markdown (DEC-37) | — (disajikan MOD-18 mode `web`) |
 
 Aturan arah dependensi:
@@ -135,12 +135,12 @@ Aturan arah dependensi:
 - MOD-15 (repo zevrigo-wallet): crate Rust di `src-tauri/` (satu-satunya anggota workspace), antarmuka di akar repo (npm,
   package-lock.json, `make wallet-check`). Di Linux, kompilasi MOD-15 butuh WebKitGTK 4.1 (libwebkit2gtk-4.1-dev,
   librsvg2-dev, libxdo-dev, libayatana-appindicator3-dev). MOD-16 diinisialisasi lewat task tersendiri. MOD-18 (repo
-  zevrigo-demo, DEC-36) hanya untuk demo regtest; pembungkus Tauri 2 APK Explorer (bagian MOD-14, TSK-M57) belum dibuat.
+  zevrigo-regtest, DEC-36) hanya untuk demo regtest; pembungkus Tauri 2 APK Explorer (bagian MOD-14, TSK-M57) belum dibuat.
   Blog (repo zevrigo-blog, DEC-37) adalah situs statis Next.js (npm, package-lock.json sama dengan `web/` zevrigo-explorer
-  kecuali nama dan versi, `make blog-check`), artikel di `posts/*.md`, disajikan `zevrigo-demo web`; bukan crate.
-- Paket Docker regtest (repo zevrigo-demo, `make docker-build`) dibangun dengan konteks folder induk `zevrigo_lab`: node,
+  kecuali nama dan versi, `make blog-check`), artikel di `posts/*.md`, disajikan `zevrigo-regtest web`; bukan crate.
+- Paket Docker regtest (repo zevrigo-regtest, `make docker-build`) dibangun dengan konteks folder induk `zevrigo_lab`: node,
   CLI, dan miner dari repo ini; explorer dan antarmuka web, demo, dan blog dari repo masing-masing. Yang masuk konteks hanya
-  daftar izin di `zevrigo-demo/Dockerfile.dockerignore`.
+  daftar izin di `zevrigo-regtest/Dockerfile.dockerignore`.
 
 ## Perintah
 ```bash
@@ -154,7 +154,7 @@ make check-all   # fmt-check + lint + check-forbidden + test
 ```
 
 Repo aplikasi punya Makefile sendiri (`make check-all`, dan `wallet-check`, `web-check`, `blog-check`, atau
-`docker-build` di zevrigo-demo); lihat AGENTS.md repo masing-masing.
+`docker-build` di zevrigo-regtest); lihat AGENTS.md repo masing-masing.
 
 ## Larangan mutlak: `unsafe` dan floating point
 Berlaku untuk SEMUA kode milik proyek ini: setiap crate di `crates/`, setiap aplikasi di `apps/`,

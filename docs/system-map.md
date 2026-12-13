@@ -11,7 +11,7 @@ memakai crate inti lewat `path = "../zevrigo/..."` (sementara; kelak dependensi 
 | `zevrigo` | MOD-01..MOD-10, MOD-11 node, MOD-12 cli, MOD-13 miner, MOD-17, `vendor/` RandomX ZVRG, dokumen inti dan indeks DEC/MOD/TSK/FTR semua repo | — | `make check-all` |
 | `zevrigo-wallet` | MOD-15 (`src-tauri/`, antarmuka `src/`) | primitives, wallet-core, cli (DEC-31); dev: rpc | `make check-all`, `make wallet-check` |
 | `zevrigo-explorer` | MOD-14 (akar repo, antarmuka `web/`) | primitives, crypto, consensus, rpc + patch randomx-rs ke `vendor/` inti (DEC-01); dev (uji FTR-05): mempool, storage, wallet-core, node, miner | `make check-all` (termasuk `check-randomx` dan FTR-05), `make web-check` |
-| `zevrigo-demo` | MOD-18 (akar repo); paket Docker dan compose jaringan demo (konteks build folder induk `zevrigo_lab`) | primitives, crypto, rpc, wallet-core (DEC-36) | `make check-all`, `make docker-build` |
+| `zevrigo-regtest` | MOD-18 (akar repo); paket Docker dan compose jaringan demo (konteks build folder induk `zevrigo_lab`) | primitives, crypto, rpc, wallet-core (DEC-36) | `make check-all`, `make docker-build` |
 | `zevrigo-blog` | Blog statis Next.js (DEC-37) | — | `make blog-check` |
 
 ```mermaid
@@ -19,7 +19,7 @@ graph LR
     INTI["zevrigo (inti)"]
     WAL["zevrigo-wallet: MOD-15"]
     EXP["zevrigo-explorer: MOD-14"]
-    DEM["zevrigo-demo: MOD-18"]
+    DEM["zevrigo-regtest: MOD-18"]
     BLOG["zevrigo-blog"]
     WAL -->|primitives, wallet-core, cli| INTI
     EXP -->|primitives, crypto, consensus, rpc, randomx-rs vendor| INTI
@@ -30,7 +30,7 @@ graph LR
 ```
 
 Uji build terpisah lolos 17 November 2026 (TSK-M66, Q148/Q148b). Sejak 18 November 2026 uji FTR-05 ada di zevrigo-explorer
-(Q150), paket Docker dan compose di zevrigo-demo, dan repo inti tidak lagi memuat salinan aplikasi (Q151).
+(Q150), paket Docker dan compose di zevrigo-regtest, dan repo inti tidak lagi memuat salinan aplikasi (Q151).
 
 ## Daftar Modul
 
@@ -58,7 +58,7 @@ Legenda: 🟢 selesai · 🟡 berjalan · 🔴 terblokir · ⚪ belum dimulai ·
 | MOD-15 | repo `zevrigo-wallet` | `zevrigo-wallet` (bin, `src-tauri/`) | Wallet Tauri 2, desktop Windows dan Android (testnet, regtest; DEC-31) | MOD-01, 09, 12 | 🟡 |
 | MOD-16 | `apps/merchant` | (belum dibuat) | Aplikasi pelaku usaha, Tauri | MOD-08, 10 | ⚪ |
 | MOD-17 | `tests/integration` | `zevrigo-integration-tests` | Uji integrasi lintas crate | semua crate inti; dev: MOD-11, 13 (DEC-20), 12 (DEC-23) | 🟡 |
-| MOD-18 | repo `zevrigo-demo` | `zevrigo-demo` (bin) | Layanan demo regtest: gerbang RPC (TSK-M53), upacara genesis (TSK-M62), faucet, situs statis blog (TSK-M64, DEC-37), pendaftaran (DEC-34, DEC-36) | MOD-01, 02, 08, 09 | 🟡 |
+| MOD-18 | repo `zevrigo-regtest` | `zevrigo-regtest` (bin) | Layanan demo regtest: gerbang RPC (TSK-M53), upacara genesis (TSK-M62), faucet, situs statis blog (TSK-M64, DEC-37), pendaftaran (DEC-34, DEC-36) | MOD-01, 02, 08, 09 | 🟡 |
 
 ### Sisa pekerjaan modul 🟡 dan ⚪
 

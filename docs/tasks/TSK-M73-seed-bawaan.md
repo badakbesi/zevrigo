@@ -11,7 +11,7 @@ Node hanya menyambung ke alamat `--connect` yang diketik operator. Penguji jarin
 ## Perubahan
 | Bagian | Isi |
 |---|---|
-| `daemon::REGTEST_SEEDS`, `TESTNET_SEEDS`, `official_seeds` | Seed resmi per jaringan, lengkap dengan `PeerId`. Regtest: seed jaringan demo. Testnet dan mainnet: kosong sampai lokasi seed ditetapkan (TSK-F06) |
+| `daemon::REGTEST_SEEDS`, `TESTNET_SEEDS`, `official_seeds` | Seed resmi per jaringan, lengkap dengan `PeerId`. Regtest: seed jaringan demo. Testnet: 3 seed (VPS demo/eu/roy, Q225, 30 Nov 2026). Mainnet: kosong sampai diluncurkan |
 | `Config::official_seeds`, opsi | `--seed-resmi` (bawaan regtest mati, karena regtest juga untuk uji lokal) dan `--tanpa-seed-resmi` (bawaan testnet dan mainnet hidup); keduanya bersama ditolak (`SeedConflict`), opsi ganda ditolak |
 | `daemon::dial_addresses` | Alamat `--connect` urut argumen, lalu seed resmi bila aktif, tanpa duplikat; dipakai `NetworkConfig::connect`, jadi seed diperlakukan sebagai rekan operator (tidak diblokir, disambung ulang tiap 10 detik; DEC-41) |
 | Log | `seed resmi bawaan dipakai` (jumlah seed), atau peringatan bila jaringan belum punya seed resmi |
@@ -20,7 +20,7 @@ Tanpa perubahan MOD-06, konsensus, atau dependensi. Penemuan rekan dan sambungan
 
 ## Uji
 - `daemon::tests::official_seeds_only_when_asked_on_regtest`: alamat seed regtest persis (multiaddr sah, `PeerId`), testnet
-  dan mainnet kosong, regtest tanpa opsi tidak mendial seed, `--seed-resmi` mendial seed, `--connect` + `--seed-resmi` tanpa
+  (3 seed) dan mainnet (kosong), regtest tanpa opsi tidak mendial seed, `--seed-resmi` mendial seed, `--connect` + `--seed-resmi` tanpa
   duplikat dan urutan tetap, testnet bawaan aktif, `--tanpa-seed-resmi`, galat opsi.
 - Ujung ke ujung (Q189): node regtest baru dengan `--seed-resmi` saja tersambung ke seed jaringan demo lewat internet dan
   mengejar tinggi publik; node tanpa opsi tidak tersambung ke mana pun.

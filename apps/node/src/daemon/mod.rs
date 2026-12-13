@@ -84,8 +84,23 @@ pub const REGTEST_SEEDS: &[&str] = &[concat!(
     "/p2p/12D3KooWPdd2VH92LVRwJNrokxKQJCerctJNksErJn5PB53kbEsD"
 )];
 
-/// Seed resmi testnet: kosong sampai lokasi seed testnet diputuskan pencipta (TSK-F06).
-pub const TESTNET_SEEDS: &[&str] = &[];
+/// Seed resmi testnet (TSK-F06, DEC-43): 3 seed di 3 VPS resmi (demo, eu, roy), diputuskan pencipta 30 Nov 2026
+/// (RENCANA_TESTNET.md). PeerId dari identitas P2P yang dibuat Q225b (percobaan 3), hostname dari tunnel Cloudflare
+/// yang dipasang pencipta 30 Nov 2026 17.00-17.04 (Q225c).
+pub const TESTNET_SEEDS: &[&str] = &[
+    concat!(
+        "/dns4/testnet-seed-p2p.zevrigo.online/tcp/443/tls/sni/testnet-seed-p2p.zevrigo.online/ws",
+        "/p2p/12D3KooWCqbGCBbrCozLaQoT7mTz9YAhNUufZr1dsE2rXpGvcW4D"
+    ),
+    concat!(
+        "/dns4/testnet-seed-p2p-eu.zevrigo.online/tcp/443/tls/sni/testnet-seed-p2p-eu.zevrigo.online/ws",
+        "/p2p/12D3KooWE7LQuN4uEGVRUV1NkunaMHaxfFucS52YP2tcC85AvEA1"
+    ),
+    concat!(
+        "/dns4/testnet-seed-p2p-roy.zevrigo.online/tcp/443/tls/sni/testnet-seed-p2p-roy.zevrigo.online/ws",
+        "/p2p/12D3KooWPNwDnDUukgDVXD3AbsHYw5uzb6ASwxg3QEPfcPyZyhhm"
+    ),
+];
 
 /// Seed resmi bawaan jaringan `network` (DEC-43). Mainnet belum diluncurkan, jadi kosong.
 #[must_use]

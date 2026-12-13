@@ -5,9 +5,9 @@ use zevrigo_network::Multiaddr;
 use zevrigo_primitives::Network;
 
 use super::{
-    ArgError, Command, Config, REGTEST_SEEDS, USAGE, chain_path, default_p2p_port, dial_addresses,
-    official_seeds, p2p_key_path, p2p_listen_address, p2p_ws_listen_address, parse_args,
-    peers_path,
+    ArgError, Command, Config, REGTEST_SEEDS, TESTNET_SEEDS, USAGE, chain_path, default_p2p_port,
+    dial_addresses, official_seeds, p2p_key_path, p2p_listen_address, p2p_ws_listen_address,
+    parse_args, peers_path,
 };
 
 fn args(list: &[&str]) -> Vec<String> {
@@ -301,7 +301,29 @@ fn official_seeds_only_when_asked_on_regtest() {
         "/dns4/demo-seed-p2p.zevrigo.online/tcp/443/tls/sni/demo-seed-p2p.zevrigo.online/ws/p2p/12D3KooWPdd2VH92LVRwJNrokxKQJCerctJNksErJn5PB53kbEsD"
     );
     assert_eq!(official_seeds(Network::Regtest), REGTEST_SEEDS);
-    assert!(official_seeds(Network::Testnet).is_empty());
+    // TESTNET_SEEDS diisi 30 Nov 2026 (Q225, RENCANA_TESTNET.md): 3 seed resmi, VPS demo/eu/roy.
+    assert_eq!(official_seeds(Network::Testnet).len(), 3);
+    assert_eq!(official_seeds(Network::Testnet), TESTNET_SEEDS);
+    for (host, peer_id) in [
+        (
+            "testnet-seed-p2p.zevrigo.online",
+            "12D3KooWCqbGCBbrCozLaQoT7mTz9YAhNUufZr1dsE2rXpGvcW4D",
+        ),
+        (
+            "testnet-seed-p2p-eu.zevrigo.online",
+            "12D3KooWE7LQuN4uEGVRUV1NkunaMHaxfFucS52YP2tcC85AvEA1",
+        ),
+        (
+            "testnet-seed-p2p-roy.zevrigo.online",
+            "12D3KooWPNwDnDUukgDVXD3AbsHYw5uzb6ASwxg3QEPfcPyZyhhm",
+        ),
+    ] {
+        let expected = format!("/dns4/{host}/tcp/443/tls/sni/{host}/ws/p2p/{peer_id}");
+        assert!(
+            TESTNET_SEEDS.contains(&expected.as_str()),
+            "{expected} tidak ada di TESTNET_SEEDS"
+        );
+    }
     assert!(official_seeds(Network::Mainnet).is_empty());
     for network in [Network::Regtest, Network::Testnet, Network::Mainnet] {
         for text in official_seeds(network) {
@@ -341,7 +363,15 @@ fn official_seeds_only_when_asked_on_regtest() {
 
     let testnet = parse(&["--testnet", "--datadir", "d"]);
     assert!(testnet.official_seeds);
-    assert!(dial_addresses(&testnet).unwrap().is_empty());
+    // TESTNET_SEEDS diisi 30 Nov 2026 (Q225): testnet aktif official_seeds secara bawaan, jadi dial_addresses
+    // SEKARANG berisi 3 seed itu (bukan kosong seperti sebelum TESTNET_SEEDS diisi).
+    assert_eq!(
+        dial_addresses(&testnet).unwrap(),
+        TESTNET_SEEDS
+            .iter()
+            .map(|s| s.parse::<Multiaddr>().unwrap())
+            .collect::<Vec<_>>()
+    );
     let local = parse(&["--testnet", "--datadir", "d", "--tanpa-seed-resmi"]);
     assert!(!local.official_seeds);
 

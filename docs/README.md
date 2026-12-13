@@ -8,7 +8,7 @@
 | 🟢 Berjalan baik | Node, miner, CLI, explorer, wallet (desktop rilis 0.2.0, APK Android uji), dan layanan demo berjalan di regtest. Jaringan demo publik dari VPS sejak 17 November 2026 (DEC-38). CI hijau sejak 16 November 2026 |
 | 🔴 Masalah utama | Testnet publik (FTR-06) menunggu keputusan pencipta: waktu peluncuran dan lokasi seed (TSK-F06) |
 | ❓ Keputusan dibutuhkan | Waktu testnet (TSK-F06) |
-| ➡️ Langkah berikutnya | Sumber resmi dan logo; kelima repo mulai bersih di GitHub `badakbesi`; wallet 0.2.1 di zevrigo-wallet (TSK-M58); VPS dibangun ulang dari zevrigo-demo (TSK-M66) |
+| ➡️ Langkah berikutnya | Sumber resmi dan logo; kelima repo mulai bersih di GitHub `badakbesi`; wallet 0.2.1 di zevrigo-wallet (TSK-M58); VPS dibangun ulang dari zevrigo-regtest (TSK-M66) |
 
 **Legenda status:** 🟢 selesai · 🟡 berjalan atau siap dikerjakan · 🔴 terblokir · ⚪ belum dimulai · ❓ perlu keputusan
 
