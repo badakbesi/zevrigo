@@ -195,8 +195,8 @@ terpotong, chain demo terbelah sekitar 5 jam). Rekan itu dipilih operator sendir
 - Seed resmi bawaan (DEC-43, TSK-M73): daftar per jaringan di MOD-11 (`daemon::official_seeds`), lengkap dengan `PeerId`.
   Regtest: seed jaringan demo `/dns4/zevrigo-regtest-seed-p2p.zevrigo.online/tcp/443/tls/sni/zevrigo-regtest-seed-p2p.zevrigo.online/ws/p2p/<PeerId>`,
   hanya bila `--seed-resmi` dipakai (regtest juga dipakai untuk uji lokal). Testnet dan mainnet: selalu, kecuali
-  `--tanpa-seed-resmi`; testnet: 3 seed resmi (`TESTNET_SEEDS`, VPS demo/eu/roy, diputuskan pencipta 30 Nov 2026,
-  RENCANA_TESTNET.md); mainnet: kosong sampai diluncurkan. Seed didial bersama alamat
+  `--tanpa-seed-resmi`; testnet: 1 seed resmi (`TESTNET_SEEDS`, VPS demo, diputuskan pencipta 10 Des 2026;
+  seed VPS lain menyusul); mainnet: kosong sampai diluncurkan. Seed didial bersama alamat
   `--connect` (tanpa duplikat) dan diperlakukan sama: rekan operator, tidak diblokir (Bagian 7, DEC-41).
 
 - `--p2p-port 0` memilih port bebas. Setelah baris `rpc: http://<alamat>`, stdout mencetak satu baris
