@@ -41,10 +41,9 @@ pub const TESTNET_GENESIS_TARGET_COMPACT: u32 = 0x1e8b_cf64;
 
 /// Cap waktu genesis testnet, sekaligus acuan ASERT.
 ///
-/// Nilai `0` sengaja tidak sah untuk peluncuran: dengan acuan 1970, ASERT memberi `pow_limit` untuk blok sesudah
-/// genesis. Nilai sebenarnya adalah saat peluncuran testnet publik, dan mengubahnya mengubah `network_id` testnet.
-// TODO(param): cap waktu genesis testnet, ditetapkan saat peluncuran testnet publik (TSK-F06).
-pub const TESTNET_GENESIS_TIMESTAMP: u64 = 0;
+/// Jumat 18 Desember 2026 05.00 UTC (12.00 WIB), saat peluncuran testnet publik (TSK-F06, ditetapkan pencipta
+/// 10 Desember 2026). Mengubahnya mengubah `network_id` testnet.
+pub const TESTNET_GENESIS_TIMESTAMP: u64 = 1_797_570_000;
 
 /// `extra` coinbase genesis testnet: ASCII `zevrigo testnet 1`, diisi nol sampai 32 byte. Tanpa jangkar blok
 /// Bitcoin (khusus mainnet, Konsep L2).

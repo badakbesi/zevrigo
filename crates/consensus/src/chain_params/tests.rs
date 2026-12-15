@@ -11,7 +11,7 @@ use super::{
     TESTNET_POW_LIMIT_COMPACT, known_genesis, pow_limit, pow_limit_compact, regtest_genesis,
     regtest_network_id, testnet_genesis, testnet_network_id,
 };
-use crate::difficulty::{DifficultyError, decode_compact};
+use crate::difficulty::{DifficultyError, asert_target, decode_compact};
 
 /// Encoding lengkap blok genesis regtest, 186 byte (Spesifikasi Validasi Bagian 10).
 const GENESIS_BLOCK_HEX: &str = concat!(
@@ -36,13 +36,14 @@ const GENESIS_MERKLE_ROOT: &str =
 const REGTEST_NETWORK_ID: &str = "8b9eb3187250bbdfe1577ebcb668c30003213a9ee6a4424427b08e38da364dab";
 
 /// Encoding lengkap blok genesis testnet, 186 byte (Spesifikasi Validasi Bagian 10b), dihitung Quick dengan
-/// `blake3_ref.py`. Cap waktu masih placeholder `0` (TSK-F06).
+/// `blake3_ref.py`. Cap waktu `1_797_570_000` (18 Desember 2026 05.00 UTC, peluncuran testnet publik TSK-F06);
+/// `block_id` dihitung ulang Quick dengan `blake3_ref.py` (10 Desember 2026).
 const TESTNET_BLOCK_HEX: &str = concat!(
     "01000000",
     "0000000000000000",
     "0000000000000000000000000000000000000000000000000000000000000000",
     "c136cd4718d5663de09d28138ed3e85945b823f7cf37b8a0f9375af5c0f39b36",
-    "0000000000000000",
+    "d0bd246b00000000",
     "64cf8b1e",
     "0000000000000000",
     "01",
@@ -56,7 +57,7 @@ const TESTNET_TXID: &str = "8d4ac6d11fa59e49ef46bff7207989ab65878a877c091bd145c5
 const TESTNET_WTXID: &str = "851da958564661c9af81346c2b58048b9b10d1fc25085b554e33d5d89c0decc0";
 const TESTNET_MERKLE_ROOT: &str =
     "c136cd4718d5663de09d28138ed3e85945b823f7cf37b8a0f9375af5c0f39b36";
-const TESTNET_NETWORK_ID: &str = "e4b9f2fb41c16ea54aa7ab3f76f92d4cb69fa501c5c95e1317f9fcd49cace50c";
+const TESTNET_NETWORK_ID: &str = "d2742fa63b84119390a3d3cbbb2c0eb07ebc78fa6fd812193c832c82d7ddce4f";
 
 fn to_hex(bytes: &[u8]) -> String {
     let mut out = String::new();
@@ -134,7 +135,7 @@ fn testnet_genesis_matches_spec_vectors() {
     assert_eq!(header.height(), BlockHeight::GENESIS);
     assert_eq!(header.prev_block_id(), Hash32::ZERO);
     assert_eq!(header.timestamp(), TESTNET_GENESIS_TIMESTAMP);
-    assert_eq!(header.timestamp(), 0);
+    assert_eq!(header.timestamp(), 1_797_570_000);
     assert_eq!(header.target(), TESTNET_GENESIS_TARGET_COMPACT);
     assert_eq!(header.target(), 0x1e8b_cf64);
     assert_eq!(header.nonce(), 0);
@@ -164,6 +165,31 @@ fn testnet_genesis_matches_spec_vectors() {
     );
 }
 
+/// ASERT testnet dihitung dari cap waktu genesis peluncuran: tepat jadwal menjaga target genesis, lebih cepat satu
+/// waktu paruh menurunkan target, lebih lambat menaikkannya. Acuan cap waktu `0` (testnet pra-peluncuran sebelum
+/// 18 Desember 2026) selalu memberi `pow_limit`.
+#[test]
+fn testnet_asert_reacts_from_launch_timestamp() {
+    let params = ChainParams::testnet().unwrap();
+    let limit = params.pow_limit();
+    let genesis = params.genesis_target();
+    let t0 = params.genesis_timestamp();
+    let height = BlockHeight::new(720);
+    let on_schedule = t0 + 720 * 120;
+
+    let same = asert_target(&genesis, t0, height, on_schedule, &limit).unwrap();
+    assert_eq!(same, genesis);
+
+    let faster = asert_target(&genesis, t0, height, on_schedule - 86_400, &limit).unwrap();
+    assert!(faster < genesis);
+    let slower = asert_target(&genesis, t0, height, on_schedule + 86_400, &limit).unwrap();
+    assert!(slower > genesis);
+    assert!(slower <= limit);
+
+    let stale = asert_target(&genesis, 0, BlockHeight::new(1_207), t0, &limit).unwrap();
+    assert_eq!(stale, limit);
+}
+
 #[test]
 fn testnet_params_and_known_genesis() {
     let testnet = ChainParams::testnet().unwrap();
@@ -171,7 +197,7 @@ fn testnet_params_and_known_genesis() {
     assert_eq!(Ok(testnet.pow_limit()), decode_compact(0x1f36_9d03));
     assert_eq!(Ok(testnet.genesis_target()), decode_compact(0x1e8b_cf64));
     assert!(testnet.genesis_target() <= testnet.pow_limit());
-    assert_eq!(testnet.genesis_timestamp(), 0);
+    assert_eq!(testnet.genesis_timestamp(), 1_797_570_000);
     assert_eq!(testnet.network_id().to_string(), TESTNET_NETWORK_ID);
 
     let regtest = ChainParams::regtest().unwrap();
