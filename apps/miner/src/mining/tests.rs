@@ -15,7 +15,7 @@ use zevrigo_rpc::{
     SendRawTransactionResult, SubmitBlockResult, SubmitStatus, UtxoInfo,
 };
 
-use super::{Miner, MinerError, MinerPow, Round};
+use super::{Miner, MinerError, MinerPow, Round, round_start_nonce};
 
 /// Kunci RandomX di template node tiruan testnet.
 const POW_KEY: [u8; 32] = [0x33; 32];
@@ -293,6 +293,33 @@ fn unreachable_target_exhausts_round() {
     let harness = Harness::start(Mode::Impossible, 16);
     assert_eq!(harness.miner.round().unwrap(), Round::Exhausted);
     assert!(harness.node.state.lock().unwrap().blocks.is_empty());
+}
+
+#[test]
+fn start_nonce_advances_every_round() {
+    assert_eq!(round_start_nonce(0, 2_000), 0);
+    assert_eq!(round_start_nonce(3, 2_000), 6_000);
+    assert_eq!(round_start_nonce(u64::MAX, 2), 0);
+
+    // Template node tiruan sama persis selama blok di tinggi itu belum ditemukan. Dengan satu percobaan per putaran,
+    // putaran ke-k wajib mencoba nonce k (bukan nonce 0 lagi), jadi nonce blok yang diterima = nomor putarannya.
+    let harness = Harness::start(Mode::Honest, 1);
+    let mut accepted = Vec::new();
+    for index in 0_u64..64 {
+        let round = harness.miner.round().unwrap();
+        if let Round::Accepted { nonce, .. } = round {
+            accepted.push((index, nonce));
+        } else {
+            assert_eq!(round, Round::Exhausted);
+        }
+    }
+    assert!(accepted.len() >= 2);
+    assert!(accepted.iter().all(|(index, nonce)| index == nonce));
+    assert!(accepted.iter().any(|(_, nonce)| *nonce > 0));
+    assert_eq!(
+        harness.node.state.lock().unwrap().blocks.len(),
+        accepted.len()
+    );
 }
 
 #[test]

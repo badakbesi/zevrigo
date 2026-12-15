@@ -7,8 +7,12 @@
 //! putaran berikutnya mengambil template baru, yang memuat transaksi mempool dan cap waktu terbaru dari node,
 //! sehingga ruang pencarian berganti. Panggilan RPC memakai runtime tokio satu thread milik miner; pencarian nonce
 //! berjalan di luar runtime.
+//!
+//! Template bisa sama persis dengan putaran sebelumnya (misalnya cap waktu `median_time_past + 1` sebelum jam
+//! genesis, q280b 11 Des 2026). Karena itu nonce awal putaran ke-`k` adalah `k × attempts`, bukan nonce template,
+//! sehingga putaran berurutan tidak pernah mengulang nonce yang sama untuk template yang sama.
 
-use std::cell::RefCell;
+use std::cell::{Cell, RefCell};
 
 use thiserror::Error;
 use tokio::runtime::Runtime;
@@ -120,6 +124,12 @@ fn network_name(network: Network) -> String {
     String::from(zevrigo_rpc::NetworkName::new(network))
 }
 
+/// Nonce awal putaran ke-`round` dengan `attempts` percobaan per putaran: `round × attempts`, atau `0` bila meluap
+/// (pencarian lalu mulai lagi dari awal).
+fn round_start_nonce(round: u64, attempts: u64) -> u64 {
+    round.checked_mul(attempts).unwrap_or(0)
+}
+
 /// Miner yang terhubung ke satu node. Tidak `Send` jika memakai RandomX (VM pustaka milik satu utas).
 pub struct Miner {
     client: RpcClient,
@@ -128,6 +138,8 @@ pub struct Miner {
     payout_payload: Hex32,
     attempts: u64,
     pow: MinerPow,
+    /// Jumlah putaran sejauh ini; menentukan nonce awal putaran berikutnya ([`round_start_nonce`]).
+    rounds: Cell<u64>,
     /// VM RandomX untuk kunci terakhir.
     randomx: RefCell<Option<RandomxMiner>>,
 }
@@ -178,6 +190,7 @@ impl Miner {
             payout_payload,
             attempts,
             pow,
+            rounds: Cell::new(0),
             randomx: RefCell::new(None),
         })
     }
@@ -248,15 +261,25 @@ impl Miner {
             )
             .map_err(rpc_error)?;
         let block = Block::from_bytes(template.hex.as_slice()).map_err(bad_template)?;
-        let header = block.header();
-        if header.height().get() != template.height || header.target() != template.target.get() {
+        let draft = block.header();
+        if draft.height().get() != template.height || draft.target() != template.target.get() {
             return Err(bad_template("header tidak sesuai dengan isi template"));
         }
+        let round = self.rounds.get();
+        self.rounds.set(round.checked_add(1).unwrap_or(0));
+        let header = Header::new(
+            draft.height(),
+            draft.prev_block_id(),
+            draft.merkle_root(),
+            draft.timestamp(),
+            draft.target(),
+            round_start_nonce(round, self.attempts),
+        );
         let target = Target::from_be_bytes(*template.full_target.bytes());
         let found = match self.pow {
-            MinerPow::Regtest => mine_regtest(header, &target, self.attempts),
+            MinerPow::Regtest => mine_regtest(&header, &target, self.attempts),
             MinerPow::Randomx(mode) => {
-                self.mine_randomx(mode, template.pow_key.to_hash32(), header, &target)?
+                self.mine_randomx(mode, template.pow_key.to_hash32(), &header, &target)?
             }
         };
         let Some(found) = found else {
