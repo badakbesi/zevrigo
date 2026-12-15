@@ -88,6 +88,7 @@ sebelumnya (repo `zevrigo-wallet`, `zevrigo-explorer`, `zevrigo-regtest`, tag `p
   |---|---|
   | `zevrigo-wallet-regtest-0.1.0-x64-setup.exe` | `34ff941650d85256c19fee1a27d3b6d7c8c501e19d8992557d6948a588212fc9` |
   | `zevrigo-wallet-regtest-0.1.0-android.apk` | `470b0ef7e5ef9b2a5fa6291c2b04374b978530056e849a98b8c72e817f7e97be` |
+  | `zevrigo-wallet-regtest-0.1.0-x86_64.AppImage` | `a7cb94108b44d5012f9df8e896e305aa09f3378c22711f0d947beb633f75ac01` |
 
 - **Zevrigo Explorer Regtest 0.1.0 (aplikasi):** hanya di
   [badakbesi/zevrigo-explorer-regtest/releases](https://github.com/badakbesi/zevrigo-explorer-regtest/releases), tag
@@ -97,8 +98,10 @@ sebelumnya (repo `zevrigo-wallet`, `zevrigo-explorer`, `zevrigo-regtest`, tag `p
   |---|---|
   | `zevrigo-explorer-regtest-0.1.0-x64-setup.exe` | `de60670f75b45245a4340c1f9991c0255de6f88de730bade6953d0958713d8bb` |
   | `zevrigo-explorer-regtest-0.1.0-android.apk` | `4e9f0efbbc81d4dc8ba7e40fe8ca8f9273277faff7016e8679bdebca286adc2f` |
+  | `zevrigo-explorer-regtest-0.1.0-x86_64.AppImage` | `1ea56d91627b943787e7dc1f2e9201bfd0db7168cd582595a3566c32c89c36e9` |
 
-  AppImage Linux wallet dan explorer ditambahkan ke rilis yang sama sesudahnya (baris baru di `SHA256SUMS.txt` rilis).
+  AppImage Linux (x86_64, glibc 2.35 atau lebih baru) wallet dan explorer ditambahkan ke rilis yang sama 15 Desember 2026,
+  dibangun GitHub Actions dari tag yang sama.
 - **Belum dirilis (sedang diuji):** Zevrigo Node Regtest (`zevrigo-node-desktop-regtest`, tag `zevrigo-node-desktop-gui`),
   Zevrigo Node VPS Regtest (`zevrigo-node-vps-remote-regtest`, tag `zevrigo-node-vps-remote-android`), paket peserta
   (`zevrigo-node-regtest`, tag `zevrigo-regtest-peserta`), dan paket VPS (`zevrigo-node-regtest`, tag `zevrigo-regtest-vps`).
