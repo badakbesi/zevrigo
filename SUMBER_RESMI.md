@@ -16,7 +16,7 @@ istimewa di protokol untuk pihak mana pun, termasuk pencipta ([AGENTS.md](AGENTS
 ## Repo resmi
 
 Semua repo resmi ada di akun GitHub `badakbesi`. Repo inti dan blog dipakai semua jaringan; setiap jaringan punya repo aplikasi
-sendiri (pemisahan per jaringan 1 Desember 2026). Repo regtest:
+sendiri (pemisahan per jaringan 1 Desember 2026). Repo regtest dan testnet:
 
 | Repo | Isi |
 |---|---|
@@ -26,9 +26,14 @@ sendiri (pemisahan per jaringan 1 Desember 2026). Repo regtest:
 | [badakbesi/zevrigo-node-regtest](https://github.com/badakbesi/zevrigo-node-regtest) | Layanan dan paket Docker jaringan demo; paket peserta dan paket VPS |
 | [badakbesi/zevrigo-node-desktop-regtest](https://github.com/badakbesi/zevrigo-node-desktop-regtest) | Zevrigo Node Regtest (Windows, Linux) |
 | [badakbesi/zevrigo-node-vps-remote-regtest](https://github.com/badakbesi/zevrigo-node-vps-remote-regtest) | Zevrigo Node VPS Regtest (Android, kendali node di VPS) |
+| [badakbesi/zevrigo-wallet-testnet](https://github.com/badakbesi/zevrigo-wallet-testnet) | Zevrigo Wallet Testnet (Windows, Linux, Android) |
+| [badakbesi/zevrigo-explorer-testnet](https://github.com/badakbesi/zevrigo-explorer-testnet) | Block explorer dan aplikasi Zevrigo Explorer Testnet |
+| [badakbesi/zevrigo-node-testnet](https://github.com/badakbesi/zevrigo-node-testnet) | Layanan dan paket Docker jaringan testnet; paket peserta dan paket VPS |
+| [badakbesi/zevrigo-node-desktop-testnet](https://github.com/badakbesi/zevrigo-node-desktop-testnet) | Zevrigo Node Testnet (Windows, Linux) |
+| [badakbesi/zevrigo-node-vps-remote-testnet](https://github.com/badakbesi/zevrigo-node-vps-remote-testnet) | Zevrigo Node VPS Testnet (Android, kendali node di VPS) |
 | [badakbesi/zevrigo-blog](https://github.com/badakbesi/zevrigo-blog) | Blog resmi dan dokumentasi |
 
-Repo testnet dan mainnet dicantumkan di sini saat jaringannya dibuka untuk publik. Repo lama `badakbesi/zevrigo-wallet`,
+Repo mainnet dicantumkan di sini saat jaringannya dibuka untuk publik. Repo lama `badakbesi/zevrigo-wallet`,
 `badakbesi/zevrigo-explorer`, dan pembungkus `badakbesi/zevrigo-regtest` (diarsipkan 13 Desember 2026) bukan tempat rilis lagi.
 
 Riwayat pengembangan sebelum repo dipublikasikan bersih (18 November 2026) tidak dipublikasikan. Riwayat repo regtest dimulai
@@ -39,7 +44,7 @@ lagi dari satu commit pada 13 Desember 2026; kode commit yang disebut dokumen se
 | Jaringan | Status | Pengenal (`network_id` = id blok genesis) |
 |---|---|---|
 | Mainnet | Belum diluncurkan | Ditetapkan saat peluncuran |
-| Testnet | Belum diluncurkan | Ditetapkan saat peluncuran (TSK-F06); nilai di kode sekarang sementara |
+| Testnet | Diluncurkan 18 Desember 2026 pukul 12.00 WIB (genesis percobaan sebelumnya, cap waktu 0, dihentikan) | `d2742fa63b84119390a3d3cbbb2c0eb07ebc78fa6fd812193c832c82d7ddce4f` |
 | Regtest (jaringan demo publik) | Dimulai ulang 13 Desember 2026 (chain, seed, dan wallet operator sebelumnya dihapus; seed baru); koin demo tidak bernilai | `8b9eb3187250bbdfe1577ebcb668c30003213a9ee6a4424427b08e38da364dab` |
 
 Genesis regtest sama di setiap komputer, jadi jaringan demo resmi dikenali dari seed resminya. Alamat ini juga tertanam di
@@ -49,12 +54,22 @@ node (DEC-43): `zevrigo-node --regtest --datadir <folder> --seed-resmi` menyambu
 /dns4/zevrigo-regtest-seed-p2p.zevrigo.online/tcp/443/tls/sni/zevrigo-regtest-seed-p2p.zevrigo.online/ws/p2p/12D3KooWScr7iS3F2o8Ffd5ffpSPkXcJ4Yz11Jezgrud2aXQZXZc
 ```
 
+Seed resmi testnet tersambung otomatis secara bawaan (DEC-43; `--tanpa-seed-resmi` untuk melepaskannya), beda dari regtest yang
+perlu `--seed-resmi`:
+
+```
+/dns4/testnet-seed-p2p.zevrigo.online/tcp/443/tls/sni/testnet-seed-p2p.zevrigo.online/ws/p2p/12D3KooWJoBdaV8kawi8uGwX5EeZbFYqfNuGvVM2y6tam6hDwZri
+```
+
 | Layanan | Alamat |
 |---|---|
 | Situs utama (blog) | https://zevrigo.online |
 | Explorer demo | https://zevrigo-regtest-explorer.zevrigo.online |
 | Gerbang RPC demo untuk wallet | https://zevrigo-regtest-gerbang-rpc.zevrigo.online |
 | Faucet demo | https://zevrigo-regtest-faucet.zevrigo.online |
+| Explorer testnet | https://testnet-explorer.zevrigo.online |
+| Gerbang RPC testnet untuk wallet | https://testnet-gerbang-rpc.zevrigo.online |
+| Faucet testnet | https://testnet-faucet.zevrigo.online |
 
 Alamat Zevrigo hanya di domain `zevrigo.online` (dan repo serta rilis di akun GitHub `badakbesi`). Alamat di domain lain
 bukan bagian Zevrigo. Sejak 2 Desember 2026 layanan regtest memakai nama `zevrigo-regtest-*`; alamat `demo-*` lama mati.
@@ -68,6 +83,11 @@ terbanyak menurut aturan di repo inti, tanpa checkpoint.
 menjalankan node dan penambang bisa membuat chain lebih panjang dan menulis ulang riwayat jaringan demo. Itu disengaja agar
 siapa pun bisa mencoba menambang tanpa alat khusus. Koin demo tidak bernilai, tidak bisa dijual, dan bisa hilang saat reset
 atau saat chain ditulis ulang. Jangan menerima koin demo sebagai pembayaran apa pun.
+
+**Risiko jaringan testnet (diumumkan 18 Desember 2026).** Jaringan testnet dipakai untuk menguji sebelum mainnet. Chain bisa
+direset lagi tanpa pemberitahuan sebelumnya bila ditemukan cacat serius sebelum mainnet diluncurkan (seperti yang terjadi pada
+genesis percobaan sebelumnya). Koin testnet tidak bernilai, tidak bisa dijual, dan bisa hilang saat reset. Jangan menerima
+koin testnet sebagai pembayaran apa pun.
 
 ## Rilis
 
@@ -107,6 +127,36 @@ sebelumnya (repo `zevrigo-wallet`, `zevrigo-explorer`, `zevrigo-regtest`, tag `p
   (`zevrigo-node-regtest`, tag `zevrigo-regtest-peserta`), dan paket VPS (`zevrigo-node-regtest`, tag `zevrigo-regtest-vps`).
   Sampai terbit, node, miner, dan CLI bisa dibangun sendiri dari repo ini (`cargo build --release --locked`) dan tersambung ke
   jaringan demo dengan `--seed-resmi`.
+
+Rilis testnet dimulai dari versi 0.1.0 bersamaan dengan peluncuran publik 18 Desember 2026.
+
+- **APK Android testnet** ditandatangani kunci rilis testnet sendiri (beda dari kunci regtest), sidik sertifikat SHA-256:
+  `c3a22e04583a61fe6f133a35c4315e22ef78f7dcfa7a4b798ce4ed715f196cf6`. APK testnet dengan sertifikat lain bukan rilis resmi.
+- **Installer Windows** dan **AppImage Linux** belum bertanda tangan kode, sama seperti regtest.
+- **Zevrigo Wallet Testnet 0.1.0:** hanya di
+  [badakbesi/zevrigo-wallet-testnet/releases](https://github.com/badakbesi/zevrigo-wallet-testnet/releases), tag `wallet-v0.1.0`
+  (terbit 18 Desember 2026, commit `05f1885`, repo inti `bc6c0d8`):
+
+  | Berkas | SHA-256 |
+  |---|---|
+  | `zevrigo-wallet-testnet-0.1.0-x64-setup.exe` | `7d2b569ffda93660f553ac5a8e7de0e6cb3b2e8fa1674b33965c199e2da9fddc` |
+  | `zevrigo-wallet-testnet-0.1.0-android.apk` | `40eef5cb7f3bd5e39f39ae04b3b6fd3575179f0071acc0c3f665b9da98a7ab92` |
+  | `zevrigo-wallet-testnet-0.1.0-x86_64.AppImage` | `8ea2a2c112f094470e5e03bae20e2f77ec3d7c425594bcc68200a26f6d75e319` |
+
+- **Zevrigo Explorer Testnet 0.1.0 (aplikasi):** hanya di
+  [badakbesi/zevrigo-explorer-testnet/releases](https://github.com/badakbesi/zevrigo-explorer-testnet/releases), tag
+  `explorer-app-v0.1.0` (terbit 18 Desember 2026, commit `95a025c`):
+
+  | Berkas | SHA-256 |
+  |---|---|
+  | `zevrigo-explorer-testnet-0.1.0-x64-setup.exe` | `94166fc207db17c5977c7c051bc66b5fd17d1df0dc9064ead72827018c71b257` |
+  | `zevrigo-explorer-testnet-0.1.0-android.apk` | `d90753909b94226b838386eeba086960be9b2e000f73e78c1e11f68a3297bbc4` |
+  | `zevrigo-explorer-testnet-0.1.0-x86_64.AppImage` | `0e331c03d184845c6be9dc56e59dda09ce7b98dd2de7399925bddc67fec81afa` |
+
+  Windows, Android, dan AppImage Linux (x86_64, glibc 2.35 atau lebih baru) dirilis bersamaan 18 Desember 2026.
+- **Belum dirilis (sedang diuji):** Zevrigo Node Testnet (`zevrigo-node-desktop-testnet`), Zevrigo Node VPS Testnet
+  (`zevrigo-node-vps-remote-testnet`), paket peserta dan paket VPS (`zevrigo-node-testnet`). Sampai terbit, node, miner, dan CLI
+  bisa dibangun sendiri dari repo ini dan tersambung otomatis ke seed resmi testnet.
 
 ## Logo dan nama
 
