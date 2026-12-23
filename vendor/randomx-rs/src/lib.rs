@@ -311,7 +311,15 @@ impl RandomXDataset {
                 #[cfg(target_os = "windows")]
                 return Ok(x);
                 #[cfg(not(target_os = "windows"))]
-                return Ok(u32::try_from(x)?);
+                {
+                    // Android 32-bit (i686, armv7, ditemukan 23 Des 2026, RENCANA_NODE_MOBILE.md): c_ulong di sana
+                    // adalah ALIAS persis u32 (bukan cuma kebetulan sama lebar bit), jadi `u32::try_from(x)`
+                    // memicu impl TryFrom identitas std yang error-nya `Infallible`, bukan `TryFromIntError` --
+                    // `?` gagal dikompilasi karena `RandomXError` cuma tahu cara ubah `TryFromIntError`. Lewatkan
+                    // dulu ke u64 (selalu beda tipe dari c_ulong di semua platform) supaya konversinya SELALU
+                    // lewat jalur TryFromIntError yang fallible, konsisten di 32-bit maupun 64-bit.
+                    return Ok(u32::try_from(u64::from(x))?);
+                }
             },
         }
     }
