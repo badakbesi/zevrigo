@@ -517,12 +517,13 @@ fn shutdown_signal() -> std::io::Result<impl Future<Output = ()>> {
     })
 }
 
-/// Menjalankan server RPC dan P2P sampai sinyal berhenti diterima.
+/// Menjalankan server RPC dan P2P sampai `shutdown` selesai (sinyal OS, atau sinyal terprogram -- lihat
+/// [`run_cancellable`], dipakai aplikasi yang membungkus node sebagai library, bukan proses CLI terpisah).
 async fn serve<S: ChainStore + Send + 'static>(
     node: Arc<Node<S>>,
     config: &Config,
+    shutdown: impl Future<Output = ()>,
 ) -> Result<(), DaemonError> {
-    let shutdown = shutdown_signal()?;
     let (sender, receiver) = mpsc::unbounded_channel();
     let relay = Arc::new(Relay::new(Arc::clone(&node), sender));
     let addr = SocketAddr::from((Ipv4Addr::LOCALHOST, config.rpc_port));
@@ -573,12 +574,12 @@ async fn serve<S: ChainStore + Send + 'static>(
     Ok(())
 }
 
-/// Menjalankan daemon sampai menerima SIGINT atau SIGTERM.
+/// Membuka chain store dan node, sama untuk [`run`] dan [`run_cancellable`].
 ///
 /// # Errors
 ///
-/// [`DaemonError`] jika folder data, penyimpanan, node, runtime, sinyal, atau server RPC gagal.
-pub fn run(config: &Config) -> Result<(), DaemonError> {
+/// [`DaemonError`] jika folder data atau penyimpanan gagal dibuka.
+fn open_node(config: &Config) -> Result<Arc<Node<RedbStore>>, DaemonError> {
     let path = chain_path(config);
     if let Some(dir) = path.parent() {
         std::fs::create_dir_all(dir)?;
@@ -598,10 +599,44 @@ pub fn run(config: &Config) -> Result<(), DaemonError> {
         network = network_dir(config.network),
         "chain dibuka"
     );
+    Ok(node)
+}
+
+/// Menjalankan daemon sampai menerima SIGINT atau SIGTERM. Dipakai `zevrigo-node` (CLI) -- TIDAK diubah
+/// perilakunya oleh [`run_cancellable`] di bawah.
+///
+/// # Errors
+///
+/// [`DaemonError`] jika folder data, penyimpanan, node, runtime, sinyal, atau server RPC gagal.
+pub fn run(config: &Config) -> Result<(), DaemonError> {
+    let node = open_node(config)?;
     let runtime = tokio::runtime::Builder::new_multi_thread()
         .enable_all()
         .build()?;
-    runtime.block_on(serve(Arc::clone(&node), config))
+    let shutdown = shutdown_signal()?;
+    runtime.block_on(serve(node, config, shutdown))
+}
+
+/// Menjalankan daemon sampai `stop` menerima sinyal berhenti TERPROGRAM, bukan sinyal OS -- dipakai aplikasi
+/// yang menjalankan node sebagai library di proses yang sama (mis. app mobile Android, lihat
+/// `RENCANA_NODE_MOBILE.md`), yang tidak bisa mengirim SIGTERM ke diri sendiri tanpa mematikan seluruh
+/// proses. `zevrigo-node` (CLI) TIDAK memakai ini, tetap memakai [`run`].
+///
+/// # Errors
+///
+/// [`DaemonError`] jika folder data, penyimpanan, node, runtime, atau server RPC gagal.
+pub fn run_cancellable(
+    config: &Config,
+    stop: tokio::sync::oneshot::Receiver<()>,
+) -> Result<(), DaemonError> {
+    let node = open_node(config)?;
+    let runtime = tokio::runtime::Builder::new_multi_thread()
+        .enable_all()
+        .build()?;
+    let shutdown = async {
+        let _ = stop.await;
+    };
+    runtime.block_on(serve(node, config, shutdown))
 }
 
 #[cfg(test)]

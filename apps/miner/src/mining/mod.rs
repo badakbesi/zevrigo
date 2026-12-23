@@ -312,8 +312,25 @@ impl Miner {
     ///
     /// Galat pertama dari [`Miner::round`].
     pub fn run(&self, blocks: u64, mut on_round: impl FnMut(&Round)) -> Result<u64, MinerError> {
+        self.run_cancellable(blocks, &std::sync::atomic::AtomicBool::new(false), &mut on_round)
+    }
+
+    /// Sama seperti [`Miner::run`], tapi berhenti lebih awal (di antara putaran, bukan di tengah pencarian
+    /// nonce) kalau `stop` bernilai `true` -- dipakai aplikasi yang menjalankan miner sebagai library di
+    /// proses yang sama (mis. app mobile Android, lihat `RENCANA_NODE_MOBILE.md`), yang perlu tombol
+    /// "berhenti" tanpa mematikan seluruh proses. `zevrigo-miner` (CLI) TIDAK memakai ini, tetap [`Miner::run`].
+    ///
+    /// # Errors
+    ///
+    /// Galat pertama dari [`Miner::round`].
+    pub fn run_cancellable(
+        &self,
+        blocks: u64,
+        stop: &std::sync::atomic::AtomicBool,
+        mut on_round: impl FnMut(&Round),
+    ) -> Result<u64, MinerError> {
         let mut accepted: u64 = 0;
-        while blocks == 0 || accepted < blocks {
+        while (blocks == 0 || accepted < blocks) && !stop.load(std::sync::atomic::Ordering::Relaxed) {
             let round = self.round()?;
             if matches!(round, Round::Accepted { .. }) {
                 accepted = accepted.saturating_add(1);
